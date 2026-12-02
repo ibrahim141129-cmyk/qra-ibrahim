@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قرا وتعلم مع إبراهيم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef5ff;color:#18345b}
+header{background:linear-gradient(135deg,#0755c9,#168bff);color:white;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
+header h1{font-size:25px}
+.container{padding:15px;max-width:700px;margin:auto}
+.card{background:white;padding:20px;margin:15px 0;border-radius:18px;box-shadow:0 4px 15px #00000012}
+h2,h3{color:#0755c9}
+button{background:#0878ed;color:white;border:0;padding:12px 20px;border-radius:12px;font-size:16px;width:100%;margin-top:10px}
+select{width:100%;padding:13px;border:1px solid #b8d5ff;border-radius:10px;font-size:16px}
+.result{background:#e6f2ff;padding:15px;border-radius:12px;margin-top:12px}
+footer{text-align:center;padding:20px;color:#557}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 قرا وتعلم مع إبراهيم</h1>
+<p>طريقك نحو النجاح والتفوق الدراسي</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>مرحبا بك 👋</h2>
+<p>تعلم، افهم، اختبر نفسك وحقق النجاح!</p>
+<p>منصة تعليمية مجانية لجميع التلاميذ.</p>
+</div>
+
+<div class="card">
+<h3>📖 اختر مستواك الدراسي</h3>
+<select id="level" onchange="chooseLevel()">
+<option value="">اختر المستوى</option>
+<option>السابعة إعدادي</option>
+<option>الثامنة إعدادي</option>
+<option>التاسعة إعدادي</option>
+<option>الجذع المشترك</option>
+<option>الأولى باكالوريا</option>
+<option>الثانية باكالوريا</option>
+</select>
+<div id="levelResult" class="result">اختر مستواك للمتابعة.</div>
+</div>
+
+<div class="card">
+<h3>📝 الاختبارات</h3>
+<p>اختبر معلوماتك وتعلم من أخطائك.</p>
+<button onclick="startQuiz()">ابدأ الاختبار</button>
+<div id="quiz"></div>
+</div>
+
+<div class="card">
+<h3>⭐ تقدمك الدراسي</h3>
+<p>عدد النقاط: <strong id="points">0</strong></p>
+</div>
+
+</div>
+
+<footer>
+قرا وتعلم مع إبراهيم © 2026
+</footer>
+
+<script>
+let score=0;
+
+function chooseLevel(){
+let level=document.getElementById("level").value;
+document.getElementById("levelResult").innerHTML=
+level ? "مرحبا بك في مستوى "+level+" 🎓" : "اختر مستواك للمتابعة.";
+}
+
+function startQuiz(){
+document.getElementById("quiz").innerHTML=`
+<div class="result">
+<h3>اختبار الرياضيات 🧮</h3>
+<p>ما نتيجة (-5) + (+8) ؟</p>
+<button onclick="answer(3)">3</button>
+<button onclick="answer(13)">13</button>
+<button onclick="answer(-3)">-3</button>
+<p id="answerResult"></p>
+</div>`;
+}
+
+function answer(value){
+let result=document.getElementById("answerResult");
+if(value===3){
+score+=1;
+document.getElementById("points").innerText=score;
+result.innerHTML="✅ أحسنت! الجواب صحيح.";
+}else{
+result.innerHTML="❌ حاول مرة أخرى. تذكر قواعد الأعداد النسبية.";
+}
+}
+</script>
+
+</body>
+</html>0
+
